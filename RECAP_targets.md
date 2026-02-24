@@ -42,3 +42,4 @@
 | --- | --- | --- | --- |
 | BOJ | G5 | [20055. 컨베이어 벨트 위의 로봇](https://www.acmicpc.net/problem/20055) | 회전·내구도·로봇 이동 시뮬레이션 |
 | BOJ | G4 | [14503. 로봇 청소기](https://www.acmicpc.net/problem/14503) | 방향 전환 규칙 시뮬레이션, 후진 처리 |
+| Programmers | Lv.2 | [17680. \[1차\] 캐시](https://school.programmers.co.kr/learn/courses/30/lessons/17680) | LRU 캐시 시뮬레이션, `OrderedDict` / deque+dict |
