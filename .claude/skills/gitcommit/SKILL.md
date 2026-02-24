@@ -45,17 +45,29 @@ git status
 
 ## 커밋 메시지 양식
 
-한글로 간결하게 작성합니다.
+`[prefix] 한글 설명` 형식으로 작성합니다.
 
 ```
-boj {문제번호} 풀이 추가
-boj {문제번호} 풀이 및 복기 추가
-prog {문제번호} 풀이 및 복기 추가
-RECAP_targets 업데이트
-알고리즘 이론 정리 추가
+[solve] boj {문제번호} 풀이 추가
+[solve] prog {문제번호} 풀이 추가
+[review] boj {문제번호} 복기 추가
+[solve] boj {문제번호} 풀이 및 복기 추가
+[solve] prog {문제번호} 풀이 및 복기 추가
+[docs] README.md 업데이트
+[docs] 알고리즘 이론 정리 추가
+[config] {스킬명} 스킬 추가
+[fix] {파일} 수정
 ```
 
-> 타입 prefix(`[feat]`, `[docs]` 등)는 사용하지 않습니다.
+**prefix 기준:**
+
+| prefix | 용도 |
+|--------|------|
+| `[solve]` | 풀이 코드 추가 (복기 포함 가능) |
+| `[review]` | 복기 md만 추가 |
+| `[docs]` | README, 이론 정리 등 문서 |
+| `[config]` | .claude 스킬, 설정 파일 |
+| `[fix]` | 코드/문서 수정 |
 
 ---
 
