@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "algokit": {
+      "command": "npx",
+      "args": ["-y", "algokit-mcp@latest"]
+    }
+  }
+}
