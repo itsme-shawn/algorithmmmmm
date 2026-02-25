@@ -57,6 +57,21 @@ algokit/generate_review_template_programmers { problem_id: 42748 }
 
 ## 복습 문서 구조
 
+생성하는 `{num}.md` 파일은 반드시 **YAML front-matter 로 시작**해야 한다.
+`generate_readme_sync.py` 가 이 값을 읽어 `ALL_PROBLEMS.md` 를 자동 갱신한다.
+
+```markdown
+---
+category: DP                          # ALL_PROBLEMS.md 카테고리 컬럼 파싱용 (README 섹션 배치와 무관)
+tier: G5                              # BOJ 티어 (solved.ac 기준), 프로그래머스는 Lv.2 형식
+key_idea: 0/1 배낭 DP, 1차원 역순 갱신  # 핵심 도구/아이디어 한 줄 (20자 내외)
+---
+```
+
+- `category` — `ALL_PROBLEMS.md` 의 카테고리 컬럼에 표시되는 값. README.md 의 섹션 배치(`### DP` 등)와는 별개로, 단순 파싱 용도.
+- `tier` — MCP 로 조회한 난이도 그대로 기재.
+- `key_idea` — 문제의 핵심 알고리즘/자료구조를 짧게 요약.
+
 ```markdown
 # [문제번호] 문제 제목
 

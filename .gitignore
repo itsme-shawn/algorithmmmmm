@@ -7,3 +7,4 @@ test/
 코테언어별 팁/자바
 **/*.imi
 .github/copilot-instructions.md
+TODO.md
