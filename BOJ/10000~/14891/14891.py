@@ -26,8 +26,8 @@ for num, d in cmd:
     # 기준바퀴로부터 왼쪽으로 진행
     for i in range(num-1,0,-1):
         # 맞닿은 극 확인
-        left = wheels[i][-2]
-        right = wheels[i-1][2]
+        left = wheels[i][-2] # 오른쪽바퀴의 왼쪽 이빨
+        right = wheels[i-1][2] # 왼쪽바퀴의 오른쪽 이빨
         # print("left,right", left, right)
         if (left != right):
             turn_dirctions[i-1] = -turn_dirctions[i]

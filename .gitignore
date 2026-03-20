@@ -8,3 +8,4 @@ test/
 **/*.imi
 .github/copilot-instructions.md
 TODO.md
+.mcp.json

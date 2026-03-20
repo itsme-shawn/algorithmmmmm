@@ -116,32 +116,41 @@ algokit/analyze_code_submission_programmers {
 ### 규칙
 
 1. **원본 코드 절대 수정 금지** — 코드 자체는 한 글자도 바꾸지 않는다.
-2. **`💡 [리뷰]` 마커 주석으로 첨삭**
-   - 해당 줄 위: 여러 줄 설명이 필요할 때
-   - 해당 줄 끝: 한 줄 코멘트로 충분할 때
-3. **대안 코드는 주석으로** — 더 나은 코드가 있으면 주석 안에 작성
-4. **파일로 저장** — 코드 파일(`.java`, `.py`)과 `_REVIEW.md` 양쪽에 동일하게 반영
+2. **`# 💡 [코멘트]:` 주석으로 첨삭** — 아쉬운 지점 **바로 아래** 줄에 삽입
+3. **대안은 `# ✅ [추천]:` 로** — `💡` 줄과 동일 인덴트로 바로 다음 줄에 작성
+4. **블록 단위 코멘트는 블록 끝 뒤에** — if/elif/elif, for 루프 등 블록 전체에 해당하는 코멘트는 블록이 닫힌 뒤에 삽입
+5. **파일로 저장** — 코드 파일(`.java`, `.py`)과 `_REVIEW.md` 양쪽에 동일하게 반영
 
 ### 형식 예시
 
 **Java:**
 ```java
-// 💡 [리뷰] LinkedList → ArrayDeque 권장: BFS에서 약 2배 빠름 (배열 기반, 노드 할당 없음)
-//        ✅ 대안: Deque<int[]> queue = new ArrayDeque<>();
-Queue<int[]> queue = new LinkedList<>();  // ← 원본 유지
+Queue<int[]> queue = new LinkedList<>();
+// 💡 [코멘트]: LinkedList → ArrayDeque 권장: BFS에서 약 2배 빠름 (배열 기반, 노드 할당 없음)
+// ✅ [추천]: Deque<int[]> queue = new ArrayDeque<>();
 ```
 
 **Python:**
 ```python
-# 💡 [리뷰] dict보다 list visited가 인덱스 접근(O(1))으로 더 빠름
-#        ✅ 대안: visited = [False] * (F + 1)
-cache = dict()  # ← 원본 유지
+cache = dict()
+# 💡 [코멘트]: dict보다 list visited가 인덱스 접근(O(1))으로 더 빠름
+# ✅ [추천]: visited = [False] * (F + 1)
+```
+
+**블록 단위 (if/elif/elif 끝에 삽입):**
+```python
+        if picks[0]:
+            ...
+        elif picks[1]:
+            ...
+        # 💡 [코멘트]: if/elif 3중 분기 — pick_type 포인터로 단순화 가능
+        # ✅ [추천]: while pick_type < 3 and picks[pick_type] == 0: pick_type += 1
 ```
 
 ### MD 파일 반영 형식
 
-`_REVIEW.md`에 `## 코드 리뷰` 섹션을 추가하고, 동일한 `💡 [리뷰]` 주석이 달린 코드 블록과
-리뷰 요약 테이블(`| 위치 | 내용 |`)을 함께 작성한다.
+`_REVIEW.md`에 `### 풀이 1 (AI첨삭)` 섹션을 추가하고, `💡 [코멘트]:` / `✅ [추천]:` 주석이 달린
+코드 블록과 리뷰 요약 테이블(`| 위치 | 코멘트 | 분류 |`)을 함께 작성한다.
 
 ---
 

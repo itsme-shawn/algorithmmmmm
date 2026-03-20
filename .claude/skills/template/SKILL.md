@@ -39,8 +39,10 @@ description: 알고리즘 문제 풀이용 템플릿 코드 생성. solution 함
 
 ### 공통 원칙
 - **`solution` 함수**: 핵심 로직만 담는 함수. 입력 파싱/출력 없이 순수하게 계산만 수행.
-- **인라인 테스트케이스**: `main` 블록에서 예제 입출력을 배열/리스트로 정의해 바로 실행. PASS/FAIL로 결과 표시.
-- **표준 입력 블록**: BOJ 제출용. 주석으로 처리해 두고, 제출 시 주석 해제.
+- **자동 분기**: `isatty` (Python) / `System.console()` (Java) 로 로컬 실행과 BOJ 제출을 자동 감지. 주석 해제 불필요.
+  - 로컬 실행 → `isatty = True` → 인라인 테스트케이스 실행
+  - BOJ 제출 → stdin 파이프 연결 → `isatty = False` → 표준 입력 실행
+- **인라인 테스트케이스**: `isatty` 분기 안에서 예제 입출력을 배열/리스트로 정의해 바로 실행. PASS/FAIL로 결과 표시.
 - **파일 입력**: 표준 입력 블록 위에 주석으로 삽입.
 
 ---
@@ -53,47 +55,46 @@ import java.io.*;
 
 class Main {
 
-    // ─── solution 함수 (프로그래머스 스타일) ───────────────────────────
+    // ─── solution 함수 ────────────────────────────────────────────────
     static <반환타입> solution(<파라미터>) {
         // TODO: 여기에 풀이 작성
 
     }
 
-    // ─── main: 테스트 케이스 직접 실행 ───────────────────────────────
+    // ─── main ─────────────────────────────────────────────────────────
     public static void main(String[] args) throws IOException {
 
-        // ── 파일 입력 (필요 시 주석 해제) ──
-        // BufferedReader br = new BufferedReader(new FileReader("input.txt"));
+        if (System.console() != null) {
+            // ── 로컬 실행: 인라인 테스트 케이스 ──────────────────────
+            // 마지막 원소가 기댓값. 특수 출력은 sentinel(-1 등) 약속 후 got/exp에서 변환.
+            <타입>[][] tests = {
+                { <예제1_입력>, <예제1_기댓값> },
+                { <예제2_입력>, <예제2_기댓값> },
+            };
 
-        // ── 표준 입력 (BOJ 제출 시 아래 블록 주석 해제, 테스트케이스 블록 주석 처리) ──
-        // BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        // StringTokenizer st = new StringTokenizer(br.readLine());
-        // <입력 파싱>
-        // System.out.println(solution(<인자>));
+            int pass = 0;
+            for (int i = 0; i < tests.length; i++) {
+                <타입>[] t = tests[i];
+                <입력 추출>;
+                <반환타입> result   = solution(<인자>);
+                <반환타입> expected = t[t.length - 1];
+                boolean ok = result == expected; // String이면 .equals() 로 변경
+                String got = String.valueOf(result);   // 특수 출력이면 여기서 변환
+                String exp = String.valueOf(expected);
+                System.out.printf("[%s] TC%d | expected=%s | got=%s%n",
+                    ok ? "PASS" : "FAIL", i + 1, exp, got);
+                if (ok) pass++;
+            }
+            System.out.printf("%n결과: %d/%d 통과%n", pass, tests.length);
 
-        // ── 인라인 테스트 케이스 ─────────────────────────────────────────
-        // 마지막 원소가 기댓값. 특수 출력값은 sentinel(-1 등)로 약속하고 변환.
-        // 예) expected=-1 → "use the stairs" 처럼 출력 변환은 아래 got/exp에서 처리
-        <타입>[][] tests = {
-            // { 입력..., 기댓값 }
-            { <예제1_입력>, <예제1_기댓값> },
-            { <예제2_입력>, <예제2_기댓값> },
-        };
-
-        int pass = 0;
-        for (int i = 0; i < tests.length; i++) {
-            <타입>[] t = tests[i];
-            <입력 추출>;
-            <반환타입> result   = solution(<인자>);
-            <반환타입> expected = t[t.length - 1];
-            boolean ok = result == expected; // String이면 .equals() 로 변경
-            String got = String.valueOf(result);   // 특수 출력이면 여기서 변환
-            String exp = String.valueOf(expected); // 예) result==-1 ? "use the stairs" : ...
-            System.out.printf("[%s] TC%d | expected=%s | got=%s%n",
-                ok ? "PASS" : "FAIL", i + 1, exp, got);
-            if (ok) pass++;
+        } else {
+            // ── BOJ 제출: 표준 입력 (파이프 감지 시 자동 실행) ────────
+            // BufferedReader br = new BufferedReader(new FileReader("input.txt")); // 파일 입력
+            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            // <입력 파싱>
+            System.out.println(solution(<인자>));
         }
-        System.out.printf("%n결과: %d/%d 통과%n", pass, tests.length);
     }
 }
 ```
@@ -104,10 +105,9 @@ class Main {
 
 ```python
 import sys
-from collections import deque  # 필요에 따라 조정
 
 
-# ─── solution 함수 (프로그래머스 스타일) ──────────────────────────────
+# ─── solution 함수 ────────────────────────────────────────────────────
 def solution(<파라미터>):
     # TODO: 여기에 풀이 작성
     pass
@@ -116,33 +116,31 @@ def solution(<파라미터>):
 # ─── main ─────────────────────────────────────────────────────────────
 if __name__ == "__main__":
 
-    # ── 파일 입력 (필요 시 주석 해제) ──
-    # sys.stdin = open("input.txt", "r")
+    if sys.stdin.isatty():
+        # ── 로컬 실행: 인라인 테스트 케이스 ──────────────────────────
+        # (입력 튜플, 기댓값) — 특수 출력은 sentinel 약속 후 got/exp 에서 변환
+        tests = [
+            ((<예제1_입력>,), <예제1_기댓값>),
+            ((<예제2_입력>,), <예제2_기댓값>),
+        ]
 
-    # ── 표준 입력 (BOJ 제출 시 아래 블록 주석 해제, 테스트케이스 블록 주석 처리) ──
-    # input = sys.stdin.readline
-    # <입력 파싱>
-    # print(solution(<인자>))
+        pass_count = 0
+        for i, (inputs, expected) in enumerate(tests, 1):
+            result = solution(*inputs)
+            ok     = result == expected
+            got    = str(result)    # 특수 출력이면 여기서 변환
+            exp    = str(expected)
+            print(f"[{'PASS' if ok else 'FAIL'}] TC{i} | expected={exp} | got={got}")
+            if ok:
+                pass_count += 1
+        print(f"\n결과: {pass_count}/{len(tests)} 통과")
 
-    # ── 인라인 테스트 케이스 ─────────────────────────────────────────────
-    # (입력 튜플, 기댓값) — 특수 출력은 sentinel 약속 후 got/exp 에서 변환
-    # 예) expected=-1 → "use the stairs" 처럼 변환할 경우 아래 got/exp 수정
-    tests = [
-        ((<예제1_입력>,), <예제1_기댓값>),
-        ((<예제2_입력>,), <예제2_기댓값>),
-    ]
-
-    pass_count = 0
-    for i, (inputs, expected) in enumerate(tests, 1):
-        result = solution(*inputs)
-        ok     = result == expected
-        got    = str(result)    # 특수 출력이면 여기서 변환
-        exp    = str(expected)  # 예) "use the stairs" if result == -1 else str(result)
-        print(f"[{'PASS' if ok else 'FAIL'}] TC{i} | expected={exp} | got={got}")
-        if ok:
-            pass_count += 1
-
-    print(f"\n결과: {pass_count}/{len(tests)} 통과")
+    else:
+        # ── BOJ 제출: 표준 입력 (파이프 감지 시 자동 실행) ────────────
+        # sys.stdin = open("input.txt", "r")  # 파일 입력 시 주석 해제
+        input = sys.stdin.readline
+        # <입력 파싱>
+        print(solution(<인자>))
 ```
 
 ---
@@ -156,14 +154,11 @@ if __name__ == "__main__":
 
 > 예제가 있으면 반드시 실제 값으로 채운다. 플레이스홀더(`<예제1_입력>`)는 실제 값이 없을 때만 남긴다.
 
-## 제출 전환 안내
-
-생성 후 사용자에게 안내:
+## 제출 안내
 
 **BOJ 제출 시:**
-1. 표준 입력 블록 주석 **해제**
-2. 인라인 테스트케이스 블록 주석 **처리**
-3. 파일 입력 블록은 그대로 주석 유지
+- 코드 그대로 제출. 별도 수정 불필요.
+- BOJ 채점 환경은 stdin이 파이프로 연결되므로 `isatty = False` → 표준 입력 블록이 자동 실행됨.
 
 **프로그래머스 제출 시:**
 - `solution` 함수만 복사하면 됨
@@ -180,9 +175,13 @@ if __name__ == "__main__":
 - ✅ 언어 미지정이면 반드시 확인 후 진행
 - ❌ 플레이스홀더를 그대로 남기지 말 것 (예제가 있을 때)
 - ❌ 파일 없이 코드만 출력 — 반드시 파일로 저장할지 물어볼 것
+- ❌ **알고리즘 태그 언급 금지** — 응답에 알고리즘 분류(예: 그리디, DP, BFS, 우선순위 큐 등)를 절대 언급하지 말 것
+- ❌ **풀이 힌트 언급 금지** — 접근 방법, 자료구조 선택 이유, 풀이 전략 등 힌트가 될 수 있는 내용 일체 금지
+- ❌ **문제 난이도 언급 금지** — 티어(Gold, Silver 등) 및 레벨 수치 언급 금지
+
+> **핵심 원칙**: `/template` 스킬은 오직 입출력 파싱과 테스트케이스 구조만 제공한다. 어떻게 풀지는 사용자가 스스로 판단하도록 한다.
 
 ## 관련 스킬
 
 - `/algo:fetch` - 문제 본문 확인
-- `/algo:hint` - 단계별 힌트
 - `/algo:review` - 풀이 후 복습 템플릿
